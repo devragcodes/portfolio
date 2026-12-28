@@ -5,6 +5,7 @@ const projects = [
     title: "Ironlog",
     type: "Gym Tracker",
     tagline: "The first step of my developer era.",
+    preview: "Live gym tracker — log sets, reps, weight, rest timer, 59-exercise guide →",
     description: "A live gym-tracking web app — log sets, reps and weight, a 59-exercise guide with animated GIFs, rest timer and swipe navigation. Built, shipped and used for real.",
     tech: ["HTML", "CSS", "JavaScript", "ExerciseDB API", "localStorage"],
     liveUrl: "https://devragcodes.github.io/gym-tracker/",
@@ -51,6 +52,7 @@ function renderProjects() {
           <span class="project-title">
             <strong>${project.title}</strong>
             <small>${project.tagline}</small>
+            ${project.preview ? `<span class="project-preview">${project.preview}</span>` : ""}
             <span class="project-type">${project.type}</span>
           </span>
           <span class="project-open-icon" aria-hidden="true">+</span>
