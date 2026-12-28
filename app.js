@@ -112,6 +112,40 @@ if (reduceMotion.matches || !("IntersectionObserver" in window)) {
   revealItems.forEach((item) => revealObserver.observe(item));
 }
 
+const rubberHeading = document.querySelector("[data-rubber-band]");
+if (rubberHeading && !reduceMotion.matches && "IntersectionObserver" in window) {
+  let rubberIsVisible = false;
+  const rubberObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting && !rubberIsVisible) {
+        rubberIsVisible = true;
+        rubberHeading.classList.add("rubber-band-enter");
+      } else if (!entry.isIntersecting && rubberIsVisible) {
+        rubberIsVisible = false;
+        rubberHeading.classList.remove("rubber-band-enter");
+      }
+    });
+  }, { threshold: 0.35 });
+  rubberObserver.observe(rubberHeading);
+}
+if (rubberHeading) {
+  let rubberReplay;
+  const replayRubberBand = () => {
+    if (reduceMotion.matches || typeof rubberHeading.animate !== "function") return;
+    rubberReplay?.cancel();
+    rubberReplay = rubberHeading.animate([
+      { transform: "scaleX(.84) scaleY(.96)" },
+      { transform: "scaleX(1.04) scaleY(.985)" },
+      { transform: "scaleX(.97) scaleY(1.02)" },
+      { transform: "scaleX(1) scaleY(1)" }
+    ], { duration: 900, easing: "cubic-bezier(.34,1.56,.64,1)", fill: "none" });
+  };
+  rubberHeading.addEventListener("pointerenter", (event) => {
+    if (event.pointerType === "mouse") replayRubberBand();
+  });
+  rubberHeading.addEventListener("click", replayRubberBand);
+}
+
 let titleHome = { x: 0, y: 0, fontSize: 100 };
 let scrollFrame = 0;
 
